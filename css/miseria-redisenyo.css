@@ -92,4 +92,20 @@ dialog{border:1px solid #111;box-shadow:0 25px 90px #0003;padding:clamp(28px,6vw
 .shelf-book .shelf-link:focus-visible{outline:2px solid #111;outline-offset:5px}
 
 /* Hero: conservar el encuadre superior y el texto de la pared en escritorio. */
-@media(min-width:901px){.hero-portrait img{object-position:right top}}
+@media(min-width:901px){
+  .hero-portrait{width:min(90vw,1520px)}
+  .hero-portrait img{object-position:right top}
+  .hero-scroll{right:12px}
+}
+/* Móvil: encuadre anclado a la derecha, sin recortar el rótulo.
+   La fotografía conserva su proporción y el fundido inferior. */
+@media(max-width:640px){
+  .hero-portrait{
+    left:auto;right:0;top:50px;width:118%;height:auto;aspect-ratio:1446 / 1087;
+    -webkit-mask-image:linear-gradient(to top,transparent 0%,#000 24%);
+    mask-image:linear-gradient(to top,transparent 0%,#000 24%);
+  }
+  .hero-portrait img{object-fit:contain;object-position:right top}
+  .hero-intro{top:8px;max-width:calc(100% - 2 * var(--edge))}
+}
+@media(max-width:360px){.hero-intro{font-size:10px;letter-spacing:.11em}}
