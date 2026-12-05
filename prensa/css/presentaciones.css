@@ -1,0 +1,50 @@
+/* Estilos exclusivos del archivo de presentaciones. */
+.presentations-page .press-page-hero__inner{padding:12px 0;grid-template-columns:minmax(0,1fr) 150px;min-height:0}
+.presentations-page .press-page-hero__book img{height:150px;max-height:150px}
+.presentations-page .press-page-hero h1{font-size:clamp(29px,4.4vw,54px)}
+.presentations-collection{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,28px);align-items:stretch}
+.presentation-entry{min-width:0;background:#fff;box-shadow:0 10px 28px #0002,0 2px 6px #0001;transition:box-shadow .2s,transform .2s}
+.presentation-entry:hover{transform:translateY(-3px);box-shadow:0 16px 35px #0003}
+.presentation-poster{display:flex;flex-direction:column;height:100%;padding:10px;color:#171717;text-decoration:none}
+.presentation-poster__image{display:grid;place-items:center;aspect-ratio:941/1671;overflow:hidden;background:#fff}
+.presentation-poster__image img{display:block;width:100%;height:100%;object-fit:contain;filter:none!important;min-height:0;min-width:0}
+.presentation-poster__label{padding:16px 4px 12px;text-align:center;border-top:1px solid #e8e8e8;margin-top:8px}
+.presentations-page .presentation-poster__label h2{margin:0 0 5px;font:600 clamp(21px,2.5vw,29px)/1.15 var(--serif,Georgia,serif);letter-spacing:0}
+.presentation-poster__label time{font:500 13px/1.5 var(--sans,Arial,sans-serif);color:#555}
+.presentation-poster:focus-visible{outline:2px solid #111;outline-offset:4px}
+.presentation-entry [hidden],.presentation-viewer [hidden]{display:none!important}
+body.presentation-gallery-open{overflow:hidden}
+.presentation-viewer{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(1120px,96vw);max-width:96vw;height:min(880px,94dvh);max-height:94dvh;padding:14px 18px 12px;border:1px solid #333;border-radius:6px;color:#fff;background:#101010;overflow:hidden;box-shadow:0 16px 80px #0008;font-family:var(--sans,Arial,sans-serif)}
+.presentation-viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px}
+.presentation-viewer::backdrop{background:rgba(0,0,0,.82)}
+.presentation-viewer__header,.presentation-viewer__info{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.presentation-viewer__header h2{font:600 clamp(19px,2.7vw,27px)/1.2 var(--serif,Georgia,serif);margin:0;color:#fff}
+.presentation-viewer__actions{display:flex;gap:8px;flex-shrink:0}
+.presentation-viewer button{font:inherit;color:#fff;cursor:pointer;background:#222;border:1px solid #555;border-radius:4px;box-sizing:border-box;touch-action:manipulation}
+.presentation-viewer button:hover{background:#393939}
+.presentation-viewer button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.presentation-viewer__actions button{display:grid;place-items:center;width:42px;height:42px;font-size:30px;line-height:1}
+.presentation-viewer__actions svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.presentation-viewer__stage{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:12px;min-height:0;min-width:0}
+.presentation-viewer .presentation-viewer__arrow{width:42px;height:60px;font-size:40px;line-height:1;padding:0}
+.presentation-viewer__arrow:disabled{visibility:hidden}
+.presentation-viewer__media{height:100%;min-height:0;min-width:0;display:grid;place-items:center;overflow:hidden;background:#080808}
+.presentation-viewer [data-image-expand]{width:100%;height:100%;min-height:0;padding:0;border:0;background:transparent;display:grid;place-items:center;cursor:zoom-in}
+.presentation-viewer [data-image-expand]:hover{background:transparent}
+.presentation-viewer__media img,.presentation-viewer__media video{display:block;width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;filter:none!important;max-width:100%;max-height:100%}
+.presentation-viewer__info{font-size:13px;color:#ddd;padding:0 4px;min-height:22px}
+.presentation-viewer__thumbs{display:flex;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;padding:4px 3px 6px;min-width:0;scrollbar-color:#777 #222}
+.presentation-viewer__thumbs:empty{display:none}
+.presentation-viewer__thumbs button{flex:0 0 72px;height:54px;padding:2px;overflow:hidden;border:1px solid #555;position:relative}
+.presentation-viewer__thumbs button[aria-current="true"]{border:2px solid #fff}
+.presentation-viewer__thumbs img{width:100%;height:100%;object-fit:cover;filter:none!important;display:block}
+.presentation-viewer__thumbs .video-thumb{display:grid;place-items:center;font-size:12px;line-height:1.2}
+.presentation-viewer.is-expanded{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0;padding:8px 12px;gap:6px;grid-template-rows:auto minmax(0,1fr) auto}
+.presentation-viewer.is-expanded .presentation-viewer__thumbs{display:none}
+.presentation-viewer.is-expanded [data-image-expand]{cursor:zoom-out}
+.presentation-viewer.is-expanded .presentation-viewer__stage{position:relative;grid-template-columns:minmax(0,1fr);gap:0}
+.presentation-viewer.is-expanded .presentation-viewer__arrow{position:absolute;z-index:2;background:#181818d9;left:4px;top:50%;transform:translateY(-50%)}
+.presentation-viewer.is-expanded [data-next]{left:auto;right:4px}
+@media(max-width:850px){.presentations-collection{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.presentations-collection{grid-template-columns:minmax(0,1fr);gap:24px}.presentation-entry{width:100%;max-width:390px;justify-self:center}.presentations-page .press-page-hero__inner{grid-template-columns:minmax(0,1fr) 94px;gap:12px;padding:12px 0}.presentations-page .press-page-hero__book img{height:105px;max-height:105px}.presentation-viewer{width:100vw;max-width:100vw;height:96dvh;max-height:96dvh;padding:10px 7px;gap:7px}.presentation-viewer__stage{position:relative;grid-template-columns:minmax(0,1fr);gap:0}.presentation-viewer .presentation-viewer__arrow{position:absolute;z-index:2;left:3px;top:50%;transform:translateY(-50%);width:32px;height:52px;background:#181818d9;font-size:34px}.presentation-viewer [data-next]{left:auto;right:3px}.presentation-viewer__thumbs button{flex-basis:60px;height:48px}.presentation-viewer__actions button{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.presentation-entry{transition:none}.presentation-entry:hover{transform:none}}
